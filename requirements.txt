@@ -3,7 +3,7 @@ python-dotenv==1.0.0
 
 # NLP and ML
 transformers==4.36.2
-torch==2.1.2
+torch==2.2.0
 langdetect==1.0.9
 arabic-reshaper==3.0.0
 python-bidi==0.4.2
