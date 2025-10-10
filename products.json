@@ -1,0 +1,45 @@
+[
+  {
+    "product_id": "TS001",
+    "name": "تيشيرت قطن أبيض كلاسيك",
+    "price": 350,
+    "sizes_available": ["M", "L", "XL"],
+    "stock_quantity": {
+      "M": 25,
+      "L": 18,
+      "XL": 0
+    },
+    "image_url": "https://tse2.mm.bing.net/th/id/OIP.ybqLn6VJP3EppD940R3rDAAAAA",
+    "category": "T-shirts",
+    "tags": ["صيفي", "قطن", "أبيض", "كلاسيك"]
+  },
+  {
+    "product_id": "JN002",
+    "name": "بنطلون جينز أزرق",
+    "price": 600,
+    "sizes_available": ["30", "32", "34", "36"],
+    "stock_quantity": {
+      "30": 15,
+      "32": 20,
+      "34": 10,
+      "36": 5
+    },
+    "image_url": "https://tse4.mm.bing.net/th/id/OIP.5TOGVMuizS7ft31mMl_4VgHaJR",
+    "category": "Jeans",
+    "tags": ["جينز", "عملي", "أزرق"]
+  },
+  {
+    "product_id": "SH003",
+    "name": "قميص كاروهات",
+    "price": 450,
+    "sizes_available": ["S", "M", "L"],
+    "stock_quantity": {
+      "S": 12,
+      "M": 0,
+      "L": 9
+    },
+    "image_url": "https://tse4.mm.bing.net/th/id/OIP.1ObndX_YjEFPMPsx1LIi3gHaLH",
+    "category": "Shirts",
+    "tags": ["كاروهات", "خريفي", "ألوان"]
+  }
+]
