@@ -1,0 +1,269 @@
+{
+  "info": {
+    "name": "E-commerce Chatbot API",
+    "description": "API collection for testing the E-commerce Chatbot",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "Chat - Greeting",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"test123\",\n  \"message\": \"السلام عليكم\",\n  \"platform\": \"direct\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/chat",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["chat"]
+        }
+      }
+    },
+    {
+      "name": "Chat - Product Inquiry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"test123\",\n  \"message\": \"عايز تيشيرت أبيض\",\n  \"platform\": \"facebook\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/chat",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["chat"]
+        }
+      }
+    },
+    {
+      "name": "Get All Products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/products",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["products"]
+        }
+      }
+    },
+    {
+      "name": "Search Products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/products?q=تيشيرت",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "q",
+              "value": "تيشيرت"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter by Price Range",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/products?min_price=300&max_price=500",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["products"],
+          "query": [
+            {
+              "key": "min_price",
+              "value": "300"
+            },
+            {
+              "key": "max_price",
+              "value": "500"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Product by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/products/TS001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["products", "TS001"]
+        }
+      }
+    },
+    {
+      "name": "Check Product Availability",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/products/TS001/availability?size=L",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["products", "TS001", "availability"],
+          "query": [
+            {
+              "key": "size",
+              "value": "L"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Recommendations",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/recommendations/test123?limit=5",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["recommendations", "test123"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"test123\",\n  \"items\": [\n    {\n      \"product_id\": \"TS001\",\n      \"name\": \"تيشيرت قطن أبيض كلاسيك\",\n      \"quantity\": 2,\n      \"size\": \"L\",\n      \"price\": 350\n    }\n  ],\n  \"customer_info\": {\n    \"name\": \"أحمد محمد\",\n    \"phone\": \"01234567890\",\n    \"address\": \"القاهرة، مصر\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["orders"]
+        }
+      }
+    },
+    {
+      "name": "Track Order",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/orders/ORD-20231201-ABC123",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["orders", "ORD-20231201-ABC123"]
+        }
+      }
+    },
+    {
+      "name": "Get Lead",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/leads/test123",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["leads", "test123"]
+        }
+      }
+    },
+    {
+      "name": "Update Lead",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"stage\": \"interested\",\n  \"labels\": [\"hot\", \"vip\"]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/leads/test123",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["leads", "test123"]
+        }
+      }
+    },
+    {
+      "name": "Get Lead Statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/leads/stats",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["leads", "stats"]
+        }
+      }
+    }
+  ]
+}
