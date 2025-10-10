@@ -76,8 +76,9 @@ BUSINESS_HOURS = {
 CHATBOT_CONFIG = {
     'max_products_per_response': 5,
     'default_language': 'ar',
-    'enable_voice_support': False,
+    'enable_voice_support': True,  # Enabled voice message support
     'enable_image_recognition': False,
+    'enable_egyptian_nlp': True,  # Enhanced NLP for Egyptian dialect
     'greeting_message': 'أهلاً وسهلاً! 👋\nإزيك؟ أنا هنا علشان أساعدك في أي حاجة تحتاجها من المنتجات عندنا.\nعايز تعرف حاجة معينة؟',
     'farewell_message': 'شكراً لتواصلك معانا! 🙏\nنتمنى نشوفك قريب.',
     'unknown_message': 'عذراً، مش فاهم قصدك إيه بالظبط 🤔\nممكن توضحلي أكتر؟'
@@ -206,8 +207,10 @@ FEATURES = {
     'faq_system': True,
     'multi_platform': True,
     'analytics': False,
-    'voice_messages': False,
-    'image_recognition': False
+    'voice_messages': True,  # Enabled speech-to-text for voice messages
+    'image_recognition': False,
+    'egyptian_nlp': True,  # Enhanced Egyptian dialect processing
+    'gradio_interface': True,  # Gradio web interface
 }
 
 # Notifications

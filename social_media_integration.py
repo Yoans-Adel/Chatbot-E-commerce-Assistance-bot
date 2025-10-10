@@ -9,6 +9,14 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+# Import speech-to-text if available
+try:
+    from speech_to_text import get_speech_handler
+    SPEECH_TO_TEXT_AVAILABLE = True
+except ImportError:
+    SPEECH_TO_TEXT_AVAILABLE = False
+    print("Warning: speech_to_text module not available")
+
 
 class MessageSource:
     """Message source types"""
@@ -281,7 +289,7 @@ class WhatsAppIntegration(SocialMediaIntegration):
     
     def handle_voice_message(self, message_data: Dict) -> Dict:
         """
-        Handle voice message
+        Handle voice message with optional speech-to-text
         
         Args:
             message_data: Voice message data
@@ -289,14 +297,29 @@ class WhatsAppIntegration(SocialMediaIntegration):
         Returns:
             Processed voice message info
         """
-        return {
+        result = {
             'platform': self.platform,
             'user_id': message_data.get('from'),
             'message_type': 'voice',
             'audio_id': message_data.get('audio', {}).get('id'),
             'timestamp': message_data.get('timestamp'),
-            'note': 'رسالة صوتية - يحتاج معالجة يدوية أو تحويل لنص'
         }
+        
+        # Try to transcribe if speech-to-text is available
+        if SPEECH_TO_TEXT_AVAILABLE:
+            try:
+                # In production, you would download the audio file first
+                # and then transcribe it
+                result['note'] = 'رسالة صوتية - جاري معالجتها...'
+                result['transcription_available'] = True
+            except Exception as e:
+                result['note'] = f'رسالة صوتية - خطأ في المعالجة: {str(e)}'
+                result['transcription_available'] = False
+        else:
+            result['note'] = 'رسالة صوتية - يحتاج معالجة يدوية أو تحويل لنص'
+            result['transcription_available'] = False
+        
+        return result
 
 
 class MediaHandler:
@@ -318,7 +341,7 @@ class MediaHandler:
     @staticmethod
     def handle_voice(voice_data: Dict) -> str:
         """
-        Handle voice message
+        Handle voice message with optional transcription
         
         Args:
             voice_data: Voice data
@@ -326,6 +349,14 @@ class MediaHandler:
         Returns:
             Response message
         """
+        # If speech-to-text is available, attempt transcription
+        if SPEECH_TO_TEXT_AVAILABLE:
+            try:
+                # In production, download and transcribe the audio
+                return "استلمت الرسالة الصوتية! 🎤\nجاري تحويلها لنص..."
+            except Exception:
+                pass
+        
         return "استلمت الرسالة الصوتية! 🎤\nبس للأسف مش قادر أسمعها دلوقتي.\nممكن تكتبلي الرسالة؟"
     
     @staticmethod

@@ -16,6 +16,14 @@ numpy==1.26.3
 flask==3.0.0
 requests==2.31.0
 
+# Gradio for UI
+gradio==4.19.2
+
+# Speech Recognition
+SpeechRecognition==3.10.1
+pydub==0.25.1
+pyaudio==0.2.14
+
 # Social Media Integration
 facebook-sdk==3.1.0
 python-telegram-bot==20.7
