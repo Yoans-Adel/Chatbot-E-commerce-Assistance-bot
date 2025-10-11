@@ -59,4 +59,4 @@ orders.json
 # Chat history and logs
 chatbot.log
 *.log
-logs/
+logs/*.log

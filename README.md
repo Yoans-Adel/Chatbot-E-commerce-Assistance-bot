@@ -2,6 +2,15 @@
 
 نظام ذكي لمساعدة العملاء في متجر الملابس الإلكتروني، يدعم اللهجة المصرية ومتكامل مع منصات التواصل الاجتماعي.
 
+## 📚 Documentation Quick Links
+
+- **📁 [Project Structure](PROJECT_STRUCTURE.md)** - Complete file organization guide
+- **🤝 [Contributing Guide](CONTRIBUTING.md)** - How to contribute to the project
+- **🔧 [Troubleshooting](TROUBLESHOOTING.md)** - Common issues and solutions
+- **🚀 [Quick Start](QUICK_START.md)** - Get started in 5 minutes
+- **📖 [API Documentation](API_DOCUMENTATION.md)** - Complete API reference
+- **🌍 [Deployment Guide](DEPLOYMENT_GUIDE.md)** - Production deployment
+
 ## المميزات الرئيسية ✨
 
 ### المرحلة الأولى - الأساسيات
