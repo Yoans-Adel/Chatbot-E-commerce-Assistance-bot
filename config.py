@@ -37,7 +37,7 @@ STORE_CONFIG = {
     'name_english': 'Clothing Store',
     'currency': 'جنيه',
     'currency_symbol': 'EGP',
-    'support_phone': '01234567890',
+    'support_phone': '01029852985',
     'support_email': 'support@store.com',
     'website': 'https://yourstore.com'
 }
