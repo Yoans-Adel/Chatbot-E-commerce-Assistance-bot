@@ -1,0 +1,19 @@
+{
+  "_comment": "This file stores lead/customer information for the CRM system",
+  "_schema": {
+    "user_id": {
+      "user_id": "string",
+      "name": "string or null",
+      "platform": "facebook|instagram|whatsapp|gradio|direct",
+      "source": "string",
+      "stage": "new|contacted|interested|negotiating|converted|lost",
+      "labels": ["array of strings like hot, warm, cold, vip, etc"],
+      "created_at": "ISO 8601 datetime string",
+      "updated_at": "ISO 8601 datetime string",
+      "interaction_count": "integer",
+      "last_message": "string",
+      "notes": ["array of strings"]
+    }
+  },
+  "_note": "This file will be auto-generated when the application runs. Do not edit manually."
+}

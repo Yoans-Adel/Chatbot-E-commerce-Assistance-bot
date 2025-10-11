@@ -50,3 +50,13 @@ Thumbs.db
 tmp/
 temp/
 *.tmp
+
+# Runtime data files (contain test/user data)
+interactions.json
+leads.json
+orders.json
+
+# Chat history and logs
+chatbot.log
+*.log
+logs/*.log
