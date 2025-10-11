@@ -1,0 +1,16 @@
+{
+  "_comment": "This file stores user interaction history for the recommendation engine",
+  "_schema": {
+    "user_id": {
+      "views": [
+        {
+          "product_id": "string",
+          "timestamp": "ISO 8601 datetime string"
+        }
+      ],
+      "searches": [],
+      "preferences": {}
+    }
+  },
+  "_note": "This file will be auto-generated when the application runs. Do not edit manually."
+}
