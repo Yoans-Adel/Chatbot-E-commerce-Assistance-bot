@@ -264,6 +264,74 @@
           "path": ["leads", "stats"]
         }
       }
+    },
+    {
+      "name": "External API - Filter Products (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-PASSWORD",
+            "value": "your_api_password",
+            "description": "API password for authentication"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "ar"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"colors\": [\"أحمر\", \"أزرق\"],\n  \"sizes\": [\"M\", \"L\", \"XL\"],\n  \"search\": \"قميص\",\n  \"material\": \"قطن\"\n}"
+        },
+        "url": {
+          "raw": "https://api-v1.bww-store.com/api/v1/filter-products",
+          "protocol": "https",
+          "host": ["api-v1", "bww-store", "com"],
+          "path": ["api", "v1", "filter-products"]
+        },
+        "description": "Example of filtering products using external API with POST method. Supports filtering by colors, sizes, search query, material, product_code, and sku_code."
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-PASSWORD",
+                "value": "your_api_password"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"colors\": [\"أحمر\", \"أزرق\"],\n  \"sizes\": [\"M\", \"L\"]\n}"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"products\": [\n    {\n      \"product_id\": \"TS001\",\n      \"name\": \"قميص أحمر قطن\",\n      \"price\": 350,\n      \"color\": \"أحمر\",\n      \"sizes_available\": [\"M\", \"L\", \"XL\"],\n      \"material\": \"قطن\",\n      \"rating\": 4.5,\n      \"category\": \"قمصان\",\n      \"image_url\": \"https://example.com/image.jpg\"\n    }\n  ]\n}"
+        }
+      ]
     }
   ]
 }

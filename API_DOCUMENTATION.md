@@ -5,6 +5,85 @@
 http://localhost:5000
 ```
 
+## External API Integration
+
+This chatbot supports integration with external product APIs. The `product_api.py` module provides a flexible client that supports:
+
+### Authentication Methods:
+- **Bearer Token**: Use `api_key` parameter for standard Bearer token authentication
+- **X-API-PASSWORD**: Use `api_password` parameter for password-based header authentication
+
+### Supported Endpoints:
+- **GET /products**: Retrieve all products
+- **GET /products/{id}**: Get specific product details
+- **POST /filter-products**: Advanced product filtering (for external APIs)
+
+### Example: External API Integration (e.g., bww-store.com)
+
+```python
+from product_api import ProductAPI
+
+# Initialize with API password for external service
+api = ProductAPI('https://api-v1.bww-store.com/api/v1', api_password='your_password')
+
+# Filter products by multiple criteria
+result = api.filter_products(
+    colors=['أحمر', 'أزرق'],
+    sizes=['M', 'L', 'XL'],
+    search='قميص',
+    material='قطن'
+)
+
+products = result.get('products', [])
+```
+
+**POST /filter-products** supports the following filters:
+- `colors`: List of color names (e.g., ['أحمر', 'أزرق', 'أخضر'])
+- `search`: Search query string
+- `product_code`: Specific product code
+- `sizes`: List of sizes (e.g., ['S', 'M', 'L', 'XL'])
+- `material`: Material type filter (e.g., 'قطن', 'بوليستر')
+- `sku_code`: SKU code filter
+
+**Request Headers:**
+```
+Accept: application/json
+Content-Type: application/json
+X-API-PASSWORD: your_api_password
+Accept-Language: ar
+```
+
+**Request Body Example:**
+```json
+{
+  "colors": ["أحمر", "أزرق"],
+  "sizes": ["M", "L"],
+  "search": "قميص",
+  "material": "قطن"
+}
+```
+
+**Response Example:**
+```json
+{
+  "success": true,
+  "products": [
+    {
+      "product_id": "TS001",
+      "name": "قميص أحمر قطن",
+      "price": 350,
+      "color": "أحمر",
+      "sizes_available": ["M", "L", "XL"],
+      "material": "قطن",
+      "rating": 4.5,
+      "category": "قمصان"
+    }
+  ]
+}
+```
+
+---
+
 ## Endpoints
 
 ### 1. Health Check
