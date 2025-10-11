@@ -238,14 +238,48 @@ Verify Token: [your_verify_token]
 
 ## التطوير المستقبلي 🔮
 
-- [ ] إضافة AI/ML لفهم أفضل للعامية المصرية
+- [x] ✅ **إضافة AI/ML لفهم أفضل للعامية المصرية** - تم! (egyptian_nlp.py)
+- [x] ✅ **تحويل الرسائل الصوتية إلى نص** - تم! (speech_to_text.py)
+- [x] ✅ **واجهة Gradio للنشر على Hugging Face** - تم! (gradio_app.py)
 - [ ] تكامل مع نظام الدفع الإلكتروني
 - [ ] لوحة تحكم إدارية (Dashboard)
 - [ ] تحليلات وتقارير متقدمة
 - [ ] دعم لغات إضافية
 - [ ] تكامل مع أنظمة CRM
-- [ ] تحويل الرسائل الصوتية إلى نص
 - [ ] التعرف على المنتجات من الصور
+
+## المميزات الجديدة ✨ NEW
+
+### 🎨 واجهة Gradio للنشر السريع
+```bash
+python gradio_app.py
+```
+- واجهة ويب سهلة الاستخدام
+- جاهزة للنشر على Hugging Face Spaces
+- دعم المحادثات التفاعلية
+- عرض كتالوج المنتجات
+
+### 🧠 معالجة متقدمة للهجة المصرية
+```python
+from egyptian_nlp import get_nlp_processor
+
+nlp = get_nlp_processor()
+analysis = nlp.analyze_message("عايز تيشيرت أزرق مقاس لارج")
+# يفهم: المنتج، اللون، المقاس، السعر، النية
+```
+
+### 🎤 تحويل الصوت إلى نص
+```python
+from speech_to_text import transcribe_voice_message
+
+result = transcribe_voice_message("voice.wav", language="ar-EG")
+if result['success']:
+    print(result['text'])
+```
+
+### 📚 أدلة شاملة
+- **HUGGINGFACE_DEPLOYMENT.md** - دليل النشر على Hugging Face
+- **SOCIAL_MEDIA_TESTING.md** - دليل اختبار المنصات الاجتماعية
 
 ## المساهمة 🤝
 
