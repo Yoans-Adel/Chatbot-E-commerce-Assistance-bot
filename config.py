@@ -2,6 +2,34 @@
 Configuration file for E-commerce Chatbot
 Customize these settings for your store
 """
+# Logging Configuration
+LOGGING_CONFIG = {
+    'level': 'INFO',
+    'log_file': 'chatbot.log',
+    'enable_console': True
+}
+
+# Security Configuration
+SECURITY_CONFIG = {
+    'sanitize_inputs': True,
+    'api_key_required': True,
+    'allowed_api_keys': ['your_company_api_key'],
+    'rate_limit_per_minute': 30,
+    'enable_cors': True
+}
+
+# Dashboard Configuration
+DASHBOARD_CONFIG = {
+    'enabled': True,
+    'admin_username': 'admin',
+    'admin_password': 'change_this',
+    'allow_config_edit': True,
+    'allow_product_edit': True,
+    'allow_offer_edit': True,
+    'allow_log_view': True
+}
+# NLP engine selection
+NLP_ENGINE = "egyptian"  # Options: "egyptian", "arabic_llm"
 
 # Store Information
 STORE_CONFIG = {

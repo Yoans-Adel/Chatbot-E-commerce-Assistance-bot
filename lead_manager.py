@@ -10,22 +10,48 @@ import os
 
 class LeadStage:
     """Lead stage constants"""
-    NEW = "new"
-    CONTACTED = "contacted"
-    INTERESTED = "interested"
-    NEGOTIATING = "negotiating"
-    CONVERTED = "converted"
-    LOST = "lost"
+    INTAKE = "Intake"
+    QUALIFIED = "Qualified"
+    IN_PROGRESS = "In-Progress"
+    CONVERTED = "Converted"
+# Lead stages for tracking
+LEAD_STAGES = [
+    "Intake",
+    "Qualified",
+    "In-Progress",
+    "Converted"
+]
+
 
 
 class LeadLabel:
     """Lead label constants"""
-    HOT = "hot"  # Ready to buy
-    WARM = "warm"  # Interested but needs follow-up
-    COLD = "cold"  # Not interested
-    ANNOYING = "annoying"  # Spam/repetitive messages
-    VIP = "vip"  # High-value customer
-    RETURNING = "returning"  # Returning customer
+    JOMLA = "جمله"
+    KETAAI = "قطاعي"
+    NEW_CUSTOMER = "New Customer"
+    GOVERNORATE = "المحافظه"
+    SCARCITY_BUYER = "عميل الندرة (The Scarcity Buyer)"
+    EMOTIONAL_BUYER = "عميل العاطفة (The Emotional Buyer)"
+    VALUE_SEEKER = "عميل القيمة (The Value Seeker)"
+    LOYAL_BUYER = "عميل الولاء (The Loyal Buyer)"
+    LOGICAL_BUYER = "عميل المنطق (The Logical Buyer)"
+    BARGAIN_HUNTER = "عميل التوفير (The Bargain Hunter)"
+    HESITANT_BUYER = "عميل التردد (The Hesitant Buyer)"
+# Lead labels for segmentation
+LEAD_LABELS = [
+    "جمله",
+    "قطاعي",
+    "New Customer",
+    "المحافظه",
+    # Customer types
+    "عميل الندرة (The Scarcity Buyer)",
+    "عميل العاطفة (The Emotional Buyer)",
+    "عميل القيمة (The Value Seeker)",
+    "عميل الولاء (The Loyal Buyer)",
+    "عميل المنطق (The Logical Buyer)",
+    "عميل التوفير (The Bargain Hunter)",
+    "عميل التردد (The Hesitant Buyer)"
+]
 
 
 class LeadManager:

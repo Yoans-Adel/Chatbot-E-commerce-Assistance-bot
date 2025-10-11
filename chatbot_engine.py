@@ -4,6 +4,7 @@ Handles natural language processing and response generation
 """
 from typing import Dict, List, Optional, Tuple
 import re
+import difflib
 from database_handler import ProductDatabase
 from faq_system import FAQSystem
 
@@ -24,16 +25,27 @@ class ChatbotEngine:
     
     def process_message(self, user_id: str, message: str) -> Dict[str, any]:
         """
-        Process incoming message and generate response
-        
-        Args:
-            user_id: Unique user identifier
-            message: User's message
-            
-        Returns:
-            Response dictionary with text and optional data
+        Process incoming message and generate response using EgyptianNLPProcessor for intent extraction and fuzzy matching.
         """
+        import difflib
+        from config import NLP_ENGINE
         message = message.strip()
+        if NLP_ENGINE == "arabic_llm":
+            from arabic_llm import ArabicLLM
+            llm = ArabicLLM()
+            intent, _ = llm.classify_intent(message)
+            products = []  # Optionally use llm.semantic_search for product extraction
+            size = color = price_range = None
+            analysis = {'intent': intent, 'products': products, 'size': size, 'color': color, 'price_range': price_range}
+        else:
+            from egyptian_nlp import get_nlp_processor
+            nlp = get_nlp_processor()
+            analysis = nlp.analyze_message(message)
+            intent = analysis.get('intent')
+            products = analysis.get('products')
+            size = analysis.get('size')
+            color = analysis.get('color')
+            price_range = analysis.get('price_range')
         
         # Initialize context for new users
         if user_id not in self.context:
@@ -43,49 +55,107 @@ class ChatbotEngine:
                 'state': 'idle'
             }
         
-        # Check FAQ first
+        # FAQ fallback if intent is None
         faq_result = self.faq.match_faq(message)
-        if faq_result:
+        if faq_result and not intent:
             category, answer = faq_result
-            
-            # Special handling for price inquiries
-            if category == 'price_inquiry' and self._contains_product_mention(message):
-                products = self._extract_product_info(message)
-                if products:
-                    return self._format_product_response(products, user_id)
-            
+            if category == 'price_inquiry' and products:
+                found_products = self._fuzzy_find_products(products)
+                if found_products:
+                    return self._format_product_response(found_products, user_id)
             return {
                 'type': 'faq',
                 'category': category,
                 'text': answer
             }
         
-        # Check for product queries
-        if self._is_product_query(message):
-            return self._handle_product_query(user_id, message)
-        
-        # Check for comparison requests
-        if self._is_comparison_query(message):
-            return self._handle_comparison(user_id, message)
-        
-        # Check for availability queries
-        if self._is_availability_query(message):
-            return self._handle_availability(user_id, message)
-        
-        # Default response
+        # Route by intent (expanded)
+        if intent == 'product_search':
+            found_products = self._fuzzy_find_products(products)
+            return self._format_product_response(found_products, user_id)
+        elif intent == 'price_inquiry':
+            found_products = self._fuzzy_find_products(products)
+            if found_products:
+                return self._format_product_response(found_products, user_id)
+            return {
+                'type': 'faq',
+                'category': 'price_inquiry',
+                'text': self.faq.faqs['price_inquiry']['answer']
+            }
+        elif intent == 'availability':
+            found_products = self._fuzzy_find_products(products)
+            return self._handle_availability(user_id, message, found_products)
+        elif intent == 'comparison':
+            found_products = self._fuzzy_find_products(products)
+            return self._handle_comparison(user_id, message, found_products)
+        elif intent == 'order_tracking':
+            return {
+                'type': 'order_tracking',
+                'text': self.faq.faqs['order_tracking']['answer']
+            }
+        elif intent == 'returns':
+            return {
+                'type': 'returns',
+                'text': self.faq.faqs['returns']['answer']
+            }
+        elif intent == 'payment_methods':
+            return {
+                'type': 'payment_methods',
+                'text': self.faq.faqs['payment_methods']['answer']
+            }
+        elif intent == 'shipping':
+            return {
+                'type': 'shipping',
+                'text': self.faq.faqs['shipping']['answer']
+            }
+        elif intent == 'offers':
+            return {
+                'type': 'offers',
+                'text': self.faq.faqs['offers']['answer']
+            }
+        elif intent == 'contact':
+            return {
+                'type': 'contact',
+                'text': self.faq.faqs['contact']['answer']
+            }
+        elif intent == 'greeting':
+            return {
+                'type': 'greeting',
+                'text': self.faq.faqs['greeting']['answer']
+            }
+        elif intent == 'help':
+            return {
+                'type': 'help',
+                'text': self.faq.faqs['help']['answer']
+            }
+        elif intent == 'thanks':
+            return {
+                'type': 'thanks',
+                'text': self.faq.faqs['thanks']['answer']
+            }
+        elif intent == 'order_confirmation':
+            customer_type = self.context[user_id].get('customer_type', 'retail')
+            return self.handle_order_request(customer_type)
+        # Fallback for unknown/other intents
         return {
             'type': 'general',
             'text': 'عذراً، مش فاهم قصدك إيه بالظبط 🤔\nممكن توضحلي أكتر؟ أو تقولي:\n- اسم المنتج اللي عايزه\n- "عايز أشوف المنتجات"\n- "بكام؟"'
         }
     
-    def _is_product_query(self, message: str) -> bool:
-        """Check if message is asking about products"""
-        product_keywords = [
-            'منتج', 'تيشيرت', 'بنطلون', 'قميص', 'جينز', 'عايز', 'محتاج',
-            'اشوف', 'products', 'show', 'قطن', 'كاروهات'
-        ]
-        message_lower = message.lower()
-        return any(keyword in message_lower for keyword in product_keywords)
+    def _fuzzy_find_products(self, product_names):
+        """Fuzzy match product names to database products"""
+        if not product_names:
+            return []
+        products = self.db.get_all_products()
+        all_names = [p.get('name', '') for p in products]
+        found = []
+        for name in product_names:
+            matches = difflib.get_close_matches(name, all_names, n=3, cutoff=0.6)
+            for match in matches:
+                for p in products:
+                    if p.get('name', '') == match and p not in found:
+                        found.append(p)
+        return found
     
     def _is_comparison_query(self, message: str) -> bool:
         """Check if message is asking for product comparison"""
@@ -172,70 +242,53 @@ class ChatbotEngine:
         
         return self._format_product_response(products, user_id, text)
     
-    def _handle_comparison(self, user_id: str, message: str) -> Dict:
-        """Handle product comparison requests"""
-        # Get products to compare
-        products = self._extract_product_info(message)
-        
+    def _handle_comparison(self, user_id: str, message: str, products=None) -> Dict:
+        """Handle product comparison requests with fuzzy matching"""
+        if products is None:
+            products = self._extract_product_info(message)
         if not products:
-            # Use last viewed products if available
             products = self.context[user_id].get('last_products', [])
-        
         if len(products) < 2:
             return {
                 'type': 'comparison',
                 'text': 'علشان أقارنلك، محتاج على الأقل منتجين.\nقولي أسماء المنتجات اللي عايز تقارن بينهم؟'
             }
-        
-        # Sort by price for comparison
         sorted_products = sorted(products, key=lambda x: x.get('price', 0))
-        
         text = "مقارنة المنتجات (من الأرخص للأغلى):\n\n"
-        
         for i, product in enumerate(sorted_products, 1):
             text += f"{i}. {product.get('name')}\n"
             text += f"   💰 السعر: {product.get('price')} جنيه\n"
             text += f"   📏 المقاسات: {', '.join(product.get('sizes_available', []))}\n"
-            
-            # Check availability
             stock = product.get('stock_quantity', {})
             total = sum(stock.values()) if isinstance(stock, dict) else 0
             text += f"   {'✅ متوفر' if total > 0 else '❌ غير متوفر'}\n\n"
-        
-        # Add price difference if 2 products
         if len(sorted_products) == 2:
             price_diff = sorted_products[1]['price'] - sorted_products[0]['price']
             text += f"📊 الفرق في السعر: {price_diff} جنيه\n"
-        
         return {
             'type': 'comparison',
             'text': text,
             'products': sorted_products
         }
     
-    def _handle_availability(self, user_id: str, message: str) -> Dict:
-        """Handle availability queries"""
-        products = self._extract_product_info(message)
-        
+    def _handle_availability(self, user_id: str, message: str, products=None) -> Dict:
+        """Handle availability queries with fuzzy matching"""
+        if products is None:
+            products = self._extract_product_info(message)
         if not products:
             return {
                 'type': 'availability',
                 'text': 'قولي اسم المنتج اللي عايز تعرف متوفر ولا لأ؟'
             }
-        
         text = ""
         for product in products:
             product_id = product.get('product_id')
             availability = self.db.check_availability(product_id)
-            
             text += f"📦 {product.get('name')}\n"
             text += f"{availability['message']}\n"
-            
             if availability.get('available_sizes'):
                 text += f"المقاسات المتاحة: {', '.join(availability['available_sizes'])}\n"
-            
             text += "\n"
-        
         return {
             'type': 'availability',
             'text': text,
@@ -264,3 +317,28 @@ class ChatbotEngine:
         """Clear conversation context for a user"""
         if user_id in self.context:
             del self.context[user_id]
+    
+    ORDER_CONFIRMATION_MSG = (
+        "علشان نأكد الأوردر ونجهزه للشحن 🚚، محتاجين من حضرتك تبعتلنا البيانات دي:\n"
+        "الاسم  ✍\n"
+        "العنوان بالتفصيل 🏠\n"
+        "المحافظة 📍\n"
+        "رقم التليفون 📞\n\n"
+        "بعد استلام البيانات هنأكدلك الأوردر ونشحنه على طول ✅.\n\n"
+        "✅ مميزات الشراء أونلاين من خلالنا:\n"
+        "دفع عند الاستلام 💵\n"
+        "متاح المعاينة قبل الاستلام 👀\n"
+        "الشحن موحد ٧٠ جنية للقطاعي."
+    )
+
+    WHOLESALE_REDIRECT_MSG = (
+        "عميل الجمله بيتحول وبيكون ليه سيستم مختلف. يرجى التواصل معنا على الواتس: 01029852985"
+    )
+
+    def handle_order_request(self, customer_type):
+        if customer_type == "قطاعي":
+            return self.ORDER_CONFIRMATION_MSG
+        elif customer_type == "جمله":
+            return self.WHOLESALE_REDIRECT_MSG
+        else:
+            return "يرجى تحديد نوع العميل (قطاعي أو جمله) للمتابعة."

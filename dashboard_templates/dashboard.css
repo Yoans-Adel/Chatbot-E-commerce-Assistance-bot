@@ -1,0 +1,9 @@
+body { font-family: 'Cairo', Arial, sans-serif; background: #f7f7f7; margin: 0; }
+nav { background: #222; color: #fff; padding: 1em; }
+nav h2 { margin: 0 0 0.5em 0; }
+nav ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 1em; }
+nav ul li { display: inline; }
+nav ul li a { color: #fff; text-decoration: none; padding: 0.5em 1em; border-radius: 4px; }
+nav ul li a:hover { background: #444; }
+main { padding: 2em; }
+#dashboard-content { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #ccc; padding: 2em; margin-top: 1em; }
