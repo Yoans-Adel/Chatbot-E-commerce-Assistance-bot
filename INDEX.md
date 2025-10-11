@@ -9,9 +9,10 @@
 Start here if you're setting up the chatbot for the first time:
 
 1. **[README.md](README.md)** - Project overview and features
-2. **[QUICK_START.md](QUICK_START.md)** - Get running in 5 minutes
-3. **Run Setup:** `python setup_project.py` - Automated setup wizard
-4. **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)** - If you encounter issues
+2. **[COMPLETE_EXPLANATION.md](COMPLETE_EXPLANATION.md)** - ⭐ **Comprehensive guide to everything**
+3. **[QUICK_START.md](QUICK_START.md)** - Get running in 5 minutes
+4. **Run Setup:** `python setup_project.py` - Automated setup wizard
+5. **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)** - If you encounter issues
 
 ---
 
@@ -35,6 +36,12 @@ Start here if you're setting up the chatbot for the first time:
   - Data flow diagram
   - File naming conventions
 
+- **[PROJECT_ORGANIZATION.md](PROJECT_ORGANIZATION.md)** - ⭐ **Detailed project organization**
+  - Architecture overview
+  - File dependencies
+  - Deployment scenarios
+  - Maintenance guide
+
 ### For Developers
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** - How to contribute
   - Code style guidelines
@@ -54,6 +61,18 @@ Start here if you're setting up the chatbot for the first time:
   - Environment setup
   - Security considerations
   - Scaling guidelines
+
+- **[DEPLOYMENT_INSTRUCTIONS.md](DEPLOYMENT_INSTRUCTIONS.md)** - ⭐ **Complete deployment steps**
+  - Step-by-step Hugging Face deployment
+  - Two deployment methods explained
+  - Troubleshooting guide
+  - Post-deployment tasks
+
+- **[DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md)** - ⭐ **Pre-deployment verification**
+  - Complete checklist
+  - Required files list
+  - Known limitations
+  - Success criteria
 
 - **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)** - Problem solving
   - Common issues

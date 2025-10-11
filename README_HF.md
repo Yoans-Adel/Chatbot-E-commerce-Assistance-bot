@@ -1,13 +1,20 @@
 ---
-title: E-commerce Chatbot - بوت التجارة الإلكترونية
-emoji: 🤖
+title: E-commerce Chatbot Egypt
+emoji: 🛍️
 colorFrom: blue
 colorTo: green
 sdk: gradio
-sdk_version: 4.19.2
+sdk_version: 5.31.0
 app_file: gradio_app.py
 pinned: false
 license: mit
+tags:
+  - chatbot
+  - ecommerce
+  - arabic
+  - egyptian
+  - nlp
+  - retail
 ---
 
 # E-commerce Chatbot - بوت التجارة الإلكترونية 🤖🛍️
@@ -33,11 +40,14 @@ license: mit
 
 ### Example Questions | أمثلة للأسئلة
 
-- "عايز تيشيرت قطن"
-- "بكام البنطلون؟"
-- "عندك جاكيتات؟"
-- "محتاج مساعدة"
-- "وريني كل المنتجات"
+Try typing these in the chat:
+- `عايز تيشيرت قطن` - "I want a cotton t-shirt"
+- `بكام البنطلون الجينز؟` - "How much is the jeans?"
+- `عندك جاكيتات كبيرة؟` - "Do you have large jackets?"
+- `وريني البناطيل` - "Show me the pants"
+- `عايز أطلب` - "I want to order"
+- `إيه أنواع الشحن؟` - "What shipping options?"
+- `محتاج مساعدة` - "I need help"
 
 ## Technology Stack | التقنيات المستخدمة
 
@@ -47,9 +57,33 @@ license: mit
 - **Speech Recognition** - تحويل الصوت إلى نص
 - **Flask** - API Backend
 
+## 🧠 Advanced NLP Capabilities
+
+This chatbot uses advanced Natural Language Processing specifically designed for Egyptian Arabic:
+- Understands **100+ Egyptian dialect patterns**
+- Extracts product details (size, color, price range)
+- Detects user intent (search, inquiry, order)
+- Handles colloquial expressions naturally
+- Smart product recommendations based on preferences
+
+## 🛍️ Product Categories
+
+- **T-shirts** (تيشيرتات) - Cotton, designs, all sizes
+- **Pants** (بناطيل) - Casual, formal, all colors
+- **Jeans** (جينز) - Classic, modern styles
+- **Jackets** (جاكيتات) - Seasonal, various materials
+- **Shirts** (قمصان) - Casual, dress shirts
+- **Hoodies** (هوديز) - Comfortable, trendy
+
+## 📞 Support & Resources
+
+- **GitHub Repository**: [View Source Code](https://github.com/Yoans-Adel/Chatbot-E-commerce-Assistance-bot)
+- **Documentation**: [Full Documentation](https://github.com/Yoans-Adel/Chatbot-E-commerce-Assistance-bot#readme)
+- **Issues**: [Report Issues](https://github.com/Yoans-Adel/Chatbot-E-commerce-Assistance-bot/issues)
+
 ## Deployment | النشر
 
-This application is deployed on Hugging Face Spaces and can be accessed online.
+This application is deployed on Hugging Face Spaces and is accessible online.
 
 هذا التطبيق منشور على Hugging Face Spaces ويمكن الوصول إليه عبر الإنترنت.
 
