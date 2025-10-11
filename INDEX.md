@@ -74,6 +74,18 @@ Start here if you're setting up the chatbot for the first time:
   - Known limitations
   - Success criteria
 
+- **[QUICK_DEPLOY.md](QUICK_DEPLOY.md)** - ⚡ **10-minute quick start**
+  - Minimal steps
+  - Essential files only
+  - Quick commands
+  - Common fixes
+
+- **[VERIFICATION_REPORT.md](VERIFICATION_REPORT.md)** - ✅ **Project verification**
+  - Complete verification results
+  - Code quality metrics
+  - Feature validation
+  - Deployment readiness
+
 - **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)** - Problem solving
   - Common issues
   - Error messages

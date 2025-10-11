@@ -1,11 +1,27 @@
 # E-commerce Chatbot Assistance Bot 🤖🛍️
 
+[![Deployment Ready](https://img.shields.io/badge/Deployment-Ready-brightgreen)](DEPLOYMENT_INSTRUCTIONS.md)
+[![Documentation](https://img.shields.io/badge/Docs-Complete-blue)](INDEX.md)
+[![Hugging Face](https://img.shields.io/badge/🤗-Hugging%20Face-yellow)](HUGGINGFACE_DEPLOYMENT.md)
+[![Status](https://img.shields.io/badge/Status-Production%20Ready-success)](IMPLEMENTATION_COMPLETE.md)
+
 نظام ذكي لمساعدة العملاء في متجر الملابس الإلكتروني، يدعم اللهجة المصرية ومتكامل مع منصات التواصل الاجتماعي.
 
 > **📋 [Documentation Index](INDEX.md)** - Complete navigation guide to all project files
+> 
+> **🚀 [DEPLOYMENT READY](DEPLOYMENT_INSTRUCTIONS.md)** - Deploy to Hugging Face in 10 minutes!
+> 
+> **📘 [Complete Explanation](COMPLETE_EXPLANATION.md)** - Comprehensive guide to everything
 
 ## 📚 Documentation Quick Links
 
+### 🚀 **NEW: Deployment Guides**
+- **[📘 Complete Explanation](COMPLETE_EXPLANATION.md)** - Everything explained in detail
+- **[🚀 Deployment Instructions](DEPLOYMENT_INSTRUCTIONS.md)** - Step-by-step Hugging Face deployment
+- **[✅ Deployment Checklist](DEPLOYMENT_CHECKLIST.md)** - Pre-deployment verification
+- **[📁 Project Organization](PROJECT_ORGANIZATION.md)** - Detailed file structure
+
+### 📖 Essential Documentation
 - **📁 [Project Structure](PROJECT_STRUCTURE.md)** - Complete file organization guide
 - **🤝 [Contributing Guide](CONTRIBUTING.md)** - How to contribute to the project
 - **🔧 [Troubleshooting](TROUBLESHOOTING.md)** - Common issues and solutions
