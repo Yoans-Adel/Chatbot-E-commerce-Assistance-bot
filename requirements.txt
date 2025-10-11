@@ -17,7 +17,7 @@ flask==3.0.0
 requests==2.32.4
 
 # Gradio for UI
-gradio==4.19.2
+gradio==5.31.0
 
 # Speech Recognition
 SpeechRecognition==3.10.1
