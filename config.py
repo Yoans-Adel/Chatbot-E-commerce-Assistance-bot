@@ -45,7 +45,7 @@ STORE_CONFIG = {
 # Shipping Configuration
 SHIPPING_CONFIG = {
     'free_shipping_threshold': 500,  # Free shipping above this amount
-    'shipping_cost': 50,              # Default shipping cost
+    'shipping_cost': 70,              # Default shipping cost
     'delivery_time_days': (3, 5),     # Delivery time range
     'delivery_areas': [
         'القاهرة',
