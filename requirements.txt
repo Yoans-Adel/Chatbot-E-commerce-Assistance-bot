@@ -2,8 +2,8 @@
 python-dotenv==1.0.0
 
 # NLP and ML
-transformers==4.36.2
-torch==2.2.0
+transformers==4.53.0
+torch==2.8.0
 langdetect==1.0.9
 arabic-reshaper==3.0.0
 python-bidi==0.4.2
@@ -14,7 +14,7 @@ numpy==1.26.3
 
 # API and Web Framework
 flask==3.0.0
-requests==2.31.0
+requests==2.32.4
 
 # Social Media Integration
 facebook-sdk==3.1.0
@@ -22,5 +22,5 @@ python-telegram-bot==20.7
 twilio==8.11.1
 
 # Utilities
-Pillow==10.1.0
+Pillow==10.3.0
 python-dateutil==2.8.2
