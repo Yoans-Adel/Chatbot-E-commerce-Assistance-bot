@@ -1,13 +1,16 @@
-"""
-Logging setup for E-commerce Chatbot
-"""
+"""Logging setup for the E-commerce Chatbot."""
 import logging
+from pathlib import Path
 from config import LOGGING_CONFIG
+
+
+log_file_path = Path(LOGGING_CONFIG['log_file'])
+log_file_path.parent.mkdir(parents=True, exist_ok=True)
 
 logging.basicConfig(
     level=getattr(logging, LOGGING_CONFIG['level']),
     format='%(asctime)s %(levelname)s %(message)s',
-    filename=LOGGING_CONFIG['log_file'],
+    filename=str(log_file_path),
     filemode='a'
 )
 

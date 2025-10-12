@@ -1,30 +1,27 @@
-"""
-Database handler for product management
-Manages product data from products.json file
-"""
+"""Database handler for product management backed by the local JSON data."""
+from __future__ import annotations
+
 import json
-import os
+from pathlib import Path
 from typing import List, Dict, Optional, Any
+
+BASE_DIR = Path(__file__).resolve().parent
+DEFAULT_PRODUCTS_PATH = BASE_DIR / "data" / "products.json"
 
 
 class ProductDatabase:
-    """Handler for product database operations"""
-    
-    def __init__(self, db_path: str = "products.json"):
-        """
-        Initialize the product database
-        
-        Args:
-            db_path: Path to the products JSON file
-        """
-        self.db_path = db_path
+    """Handler for product database operations."""
+
+    def __init__(self, db_path: Optional[str] = None):
+        """Initialize the product database."""
+        self.db_path = Path(db_path) if db_path else DEFAULT_PRODUCTS_PATH
         self.products = self._load_products()
     
     def _load_products(self) -> List[Dict[str, Any]]:
         """Load products from JSON file"""
         try:
-            with open(self.db_path, 'r', encoding='utf-8') as f:
-                return json.load(f)
+            with self.db_path.open('r', encoding='utf-8') as file_handle:
+                return json.load(file_handle)
         except FileNotFoundError:
             print(f"Warning: {self.db_path} not found. Using empty product list.")
             return []

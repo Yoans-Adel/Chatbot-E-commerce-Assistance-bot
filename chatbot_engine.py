@@ -12,7 +12,7 @@ from faq_system import FAQSystem
 class ChatbotEngine:
     """Main chatbot engine for handling customer queries"""
     
-    def __init__(self, db_path: str = "products.json"):
+    def __init__(self, db_path: Optional[str] = None):
         """
         Initialize chatbot engine
         

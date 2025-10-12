@@ -5,18 +5,26 @@ Tracks customer stages and labels for better customer relationship management
 from typing import Dict, List, Optional
 from datetime import datetime
 import json
-import os
+from pathlib import Path
+
+
+BASE_DIR = Path(__file__).resolve().parent
+DEFAULT_LEADS_PATH = BASE_DIR / "data" / "leads.json"
 
 
 class LeadStage:
     """Lead stage constants"""
+    NEW = "New"
     INTAKE = "Intake"
+    INTERESTED = "Interested"
     QUALIFIED = "Qualified"
     IN_PROGRESS = "In-Progress"
     CONVERTED = "Converted"
 # Lead stages for tracking
 LEAD_STAGES = [
+    "New",
     "Intake",
+    "Interested",
     "Qualified",
     "In-Progress",
     "Converted"
@@ -26,6 +34,9 @@ LEAD_STAGES = [
 
 class LeadLabel:
     """Lead label constants"""
+    HOT = "Hot Lead"
+    WARM = "Warm Lead"
+    ANNOYING = "Annoying"
     JOMLA = "جمله"
     KETAAI = "قطاعي"
     NEW_CUSTOMER = "New Customer"
@@ -39,6 +50,9 @@ class LeadLabel:
     HESITANT_BUYER = "عميل التردد (The Hesitant Buyer)"
 # Lead labels for segmentation
 LEAD_LABELS = [
+    "Hot Lead",
+    "Warm Lead",
+    "Annoying",
     "جمله",
     "قطاعي",
     "New Customer",
@@ -55,36 +69,31 @@ LEAD_LABELS = [
 
 
 class LeadManager:
-    """Manages customer leads and their stages"""
-    
-    def __init__(self, storage_path: str = "leads.json"):
-        """
-        Initialize lead manager
-        
-        Args:
-            storage_path: Path to store lead data
-        """
-        self.storage_path = storage_path
+    """Manages customer leads and their stages."""
+
+    def __init__(self, storage_path: Optional[str] = None):
+        """Initialize lead manager with optional custom storage path."""
+        self.storage_path = Path(storage_path) if storage_path else DEFAULT_LEADS_PATH
         self.leads = self._load_leads()
     
     def _load_leads(self) -> Dict:
         """Load leads from storage"""
-        if os.path.exists(self.storage_path):
+        if self.storage_path.exists():
             try:
-                with open(self.storage_path, 'r', encoding='utf-8') as f:
-                    return json.load(f)
-            except Exception as e:
-                print(f"Error loading leads: {e}")
+                with self.storage_path.open('r', encoding='utf-8') as file_handle:
+                    return json.load(file_handle)
+            except Exception as exc:
+                print(f"Error loading leads from {self.storage_path}: {exc}")
                 return {}
         return {}
     
     def _save_leads(self):
         """Save leads to storage"""
         try:
-            with open(self.storage_path, 'w', encoding='utf-8') as f:
-                json.dump(self.leads, f, ensure_ascii=False, indent=2)
-        except Exception as e:
-            print(f"Error saving leads: {e}")
+            with self.storage_path.open('w', encoding='utf-8') as file_handle:
+                json.dump(self.leads, file_handle, ensure_ascii=False, indent=2)
+        except Exception as exc:
+            print(f"Error saving leads to {self.storage_path}: {exc}")
     
     def create_lead(self, user_id: str, name: str = None, 
                    platform: str = None, source: str = None) -> Dict:

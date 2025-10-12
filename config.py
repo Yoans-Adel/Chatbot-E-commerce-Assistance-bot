@@ -1,43 +1,87 @@
 """
 Configuration file for E-commerce Chatbot
-Customize these settings for your store
+============================================
+
+This file contains all customizable settings for the chatbot system.
+You can modify these values to match your store's requirements.
+
+⚠️ IMPORTANT SECURITY NOTES:
+- Never commit sensitive API keys or passwords to version control
+- Store sensitive data in .env file instead
+- Change default admin password before deployment
+- Use strong passwords and API keys in production
+
+📝 CUSTOMIZATION GUIDE:
+1. Store Information (STORE_CONFIG) - Update with your store details
+2. Products (data/products.json) - Add your actual product catalog
+3. Shipping (SHIPPING_CONFIG) - Configure delivery areas and costs
+4. Payment (PAYMENT_METHODS) - Enable/disable payment options
+5. Business Hours - Set your operating hours
+6. Features (FEATURES) - Enable/disable system features
+
+For more information, see PROJECT_STRUCTURE.md and README.md
 """
-# Logging Configuration
+
+from pathlib import Path
+
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
+LOGS_DIR = BASE_DIR / "logs"
+
+# ============================================================================
+# LOGGING CONFIGURATION
+# ============================================================================
+# Controls how the system logs information for debugging and monitoring
 LOGGING_CONFIG = {
-    'level': 'INFO',
-    'log_file': 'chatbot.log',
-    'enable_console': True
+    'level': 'INFO',  # Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+    'log_file': str(LOGS_DIR / 'chatbot.log'),  # Log file name
+    'enable_console': True  # Print logs to console
 }
 
-# Security Configuration
+# ============================================================================
+# SECURITY CONFIGURATION
+# ============================================================================
+# Security settings to protect your application
 SECURITY_CONFIG = {
-    'sanitize_inputs': True,
-    'api_key_required': True,
-    'allowed_api_keys': ['your_company_api_key'],
-    'rate_limit_per_minute': 30,
-    'enable_cors': True
+    'sanitize_inputs': True,  # Clean user inputs to prevent injection attacks
+    'api_key_required': True,  # Require API key for certain endpoints
+    'allowed_api_keys': ['your_company_api_key'],  # ⚠️ CHANGE THIS!
+    'rate_limit_per_minute': 30,  # Max requests per minute per user
+    'enable_cors': True  # Allow cross-origin requests
 }
 
-# Dashboard Configuration
+# ============================================================================
+# DASHBOARD CONFIGURATION
+# ============================================================================
+# Settings for the admin dashboard interface
 DASHBOARD_CONFIG = {
     'enabled': True,
-    'admin_username': 'admin',
-    'admin_password': 'change_this',
-    'allow_config_edit': True,
-    'allow_product_edit': True,
-    'allow_offer_edit': True,
-    'allow_log_view': True
+    'admin_username': 'admin',  # ⚠️ CHANGE THIS!
+    'admin_password': 'change_this',  # ⚠️ CHANGE THIS IMMEDIATELY!
+    'allow_config_edit': True,  # Allow editing config from dashboard
+    'allow_product_edit': True,  # Allow editing products from dashboard
+    'allow_offer_edit': True,  # Allow editing offers from dashboard
+    'allow_log_view': True  # Allow viewing logs from dashboard
 }
-# NLP engine selection
-NLP_ENGINE = "egyptian"  # Options: "egyptian", "arabic_llm"
 
+# ============================================================================
+# NLP ENGINE SELECTION
+# ============================================================================
+# Choose which NLP engine to use for processing Arabic text
+NLP_ENGINE = "egyptian"  # Options: "egyptian" (optimized), "arabic_llm" (advanced)
+
+# =========================================================================
+# STORE INFORMATION
+# =========================================================================
+# Basic information about your store - UPDATE THESE VALUES!
 # Store Information
 STORE_CONFIG = {
     'name': 'متجر الملابس',
     'name_english': 'Clothing Store',
     'currency': 'جنيه',
     'currency_symbol': 'EGP',
-    'support_phone': '01234567890',
+    'support_phone': '01029852985',
     'support_email': 'support@store.com',
     'website': 'https://yourstore.com'
 }
@@ -45,7 +89,7 @@ STORE_CONFIG = {
 # Shipping Configuration
 SHIPPING_CONFIG = {
     'free_shipping_threshold': 500,  # Free shipping above this amount
-    'shipping_cost': 50,              # Default shipping cost
+    'shipping_cost': 70,              # Default shipping cost
     'delivery_time_days': (3, 5),     # Delivery time range
     'delivery_areas': [
         'القاهرة',
@@ -209,7 +253,7 @@ API_CONFIG = {
 # Logging
 LOGGING_CONFIG = {
     'level': 'INFO',
-    'file': 'logs/chatbot.log',
+    'file': str(LOGS_DIR / 'chatbot.log'),
     'format': '%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     'max_bytes': 10485760,  # 10MB
     'backup_count': 5
@@ -217,10 +261,10 @@ LOGGING_CONFIG = {
 
 # Database
 DATABASE_CONFIG = {
-    'products_file': 'products.json',
-    'leads_file': 'leads.json',
-    'orders_file': 'orders.json',
-    'interactions_file': 'interactions.json',
+    'products_file': str(DATA_DIR / 'products.json'),
+    'leads_file': str(DATA_DIR / 'leads.json'),
+    'orders_file': str(DATA_DIR / 'orders.json'),
+    'interactions_file': str(DATA_DIR / 'interactions.json'),
     'backup_enabled': True,
     'backup_interval_hours': 24
 }

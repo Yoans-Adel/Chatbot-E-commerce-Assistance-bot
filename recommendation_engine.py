@@ -5,13 +5,17 @@ Provides personalized product recommendations based on customer behavior
 from typing import Dict, List, Optional
 from datetime import datetime
 import json
-import os
+from pathlib import Path
+
+
+BASE_DIR = Path(__file__).resolve().parent
+DEFAULT_INTERACTIONS_PATH = BASE_DIR / "data" / "interactions.json"
 
 
 class RecommendationEngine:
     """Generates product recommendations"""
     
-    def __init__(self, db_handler, interaction_history_path: str = "interactions.json"):
+    def __init__(self, db_handler, interaction_history_path: Optional[str] = None):
         """
         Initialize recommendation engine
         
@@ -20,15 +24,19 @@ class RecommendationEngine:
             interaction_history_path: Path to store interaction history
         """
         self.db = db_handler
-        self.history_path = interaction_history_path
+        self.history_path = (
+            Path(interaction_history_path)
+            if interaction_history_path
+            else DEFAULT_INTERACTIONS_PATH
+        )
         self.interactions = self._load_interactions()
     
     def _load_interactions(self) -> Dict:
         """Load interaction history"""
-        if os.path.exists(self.history_path):
+        if self.history_path.exists():
             try:
-                with open(self.history_path, 'r', encoding='utf-8') as f:
-                    return json.load(f)
+                with self.history_path.open('r', encoding='utf-8') as file_handle:
+                    return json.load(file_handle)
             except Exception:
                 return {}
         return {}
@@ -36,8 +44,8 @@ class RecommendationEngine:
     def _save_interactions(self):
         """Save interaction history"""
         try:
-            with open(self.history_path, 'w', encoding='utf-8') as f:
-                json.dump(self.interactions, f, ensure_ascii=False, indent=2)
+            with self.history_path.open('w', encoding='utf-8') as file_handle:
+                json.dump(self.interactions, file_handle, ensure_ascii=False, indent=2)
         except Exception as e:
             print(f"Error saving interactions: {e}")
     

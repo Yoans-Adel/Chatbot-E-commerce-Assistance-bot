@@ -1,0 +1,26 @@
+{
+  "_comment": "This file stores order information for tracking",
+  "_schema": {
+    "order_id": {
+      "order_id": "string (format: ORD-YYYYMMDD-XXXXX)",
+      "user_id": "string",
+      "products": [
+        {
+          "product_id": "string",
+          "name": "string",
+          "price": "number",
+          "size": "string",
+          "quantity": "integer"
+        }
+      ],
+      "total": "number",
+      "status": "pending|confirmed|processing|shipped|delivered|cancelled",
+      "shipping_address": "string or null",
+      "tracking_number": "string or null",
+      "created_at": "ISO 8601 datetime string",
+      "updated_at": "ISO 8601 datetime string",
+      "estimated_delivery": "ISO 8601 datetime string or null"
+    }
+  },
+  "_note": "This file will be auto-generated when the application runs. Do not edit manually."
+}

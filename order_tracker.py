@@ -5,9 +5,13 @@ Manages order creation and tracking
 from typing import Dict, List, Optional
 from datetime import datetime, timedelta
 import json
-import os
 import random
 import string
+from pathlib import Path
+
+
+BASE_DIR = Path(__file__).resolve().parent
+DEFAULT_ORDERS_PATH = BASE_DIR / "data" / "orders.json"
 
 
 class OrderStatus:
@@ -22,23 +26,18 @@ class OrderStatus:
 
 class OrderTracker:
     """Manages order tracking"""
-    
-    def __init__(self, storage_path: str = "orders.json"):
-        """
-        Initialize order tracker
-        
-        Args:
-            storage_path: Path to store order data
-        """
-        self.storage_path = storage_path
+
+    def __init__(self, storage_path: Optional[str] = None):
+        """Initialize order tracker"""
+        self.storage_path = Path(storage_path) if storage_path else DEFAULT_ORDERS_PATH
         self.orders = self._load_orders()
     
     def _load_orders(self) -> Dict:
         """Load orders from storage"""
-        if os.path.exists(self.storage_path):
+        if self.storage_path.exists():
             try:
-                with open(self.storage_path, 'r', encoding='utf-8') as f:
-                    return json.load(f)
+                with self.storage_path.open('r', encoding='utf-8') as file_handle:
+                    return json.load(file_handle)
             except Exception:
                 return {}
         return {}
@@ -46,10 +45,10 @@ class OrderTracker:
     def _save_orders(self):
         """Save orders to storage"""
         try:
-            with open(self.storage_path, 'w', encoding='utf-8') as f:
-                json.dump(self.orders, f, ensure_ascii=False, indent=2)
-        except Exception as e:
-            print(f"Error saving orders: {e}")
+            with self.storage_path.open('w', encoding='utf-8') as file_handle:
+                json.dump(self.orders, file_handle, ensure_ascii=False, indent=2)
+        except Exception as exc:
+            print(f"Error saving orders: {exc}")
     
     def _generate_order_id(self) -> str:
         """Generate unique order ID"""
