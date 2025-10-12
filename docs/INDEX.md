@@ -10,9 +10,9 @@ Start here if you're setting up the chatbot for the first time:
 
 1. **[README.md](README.md)** - Project overview and features
 2. **[COMPLETE_EXPLANATION.md](COMPLETE_EXPLANATION.md)** - ⭐ **Comprehensive guide to everything**
-3. **[QUICK_START.md](QUICK_START.md)** - Get running in 5 minutes
+3. **[getting-started/QUICK_START.md](getting-started/QUICK_START.md)** - Get running in 5 minutes
 4. **Run Setup:** `python setup_project.py` - Automated setup wizard
-5. **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)** - If you encounter issues
+5. **[development/TROUBLESHOOTING.md](development/TROUBLESHOOTING.md)** - If you encounter issues
 
 ---
 
@@ -25,68 +25,68 @@ Start here if you're setting up the chatbot for the first time:
   - Basic usage examples
   - System requirements
 
-- **[QUICK_START.md](QUICK_START.md)** - Quick setup guide
+- **[getting-started/QUICK_START.md](getting-started/QUICK_START.md)** - Quick setup guide
   - 5-minute installation
   - First conversation
   - Testing the bot
 
-- **[PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)** - Complete file organization
+- **[project/PROJECT_STRUCTURE.md](project/PROJECT_STRUCTURE.md)** - Complete file organization
   - What every file does
   - Directory structure
   - Data flow diagram
   - File naming conventions
 
-- **[PROJECT_ORGANIZATION.md](PROJECT_ORGANIZATION.md)** - ⭐ **Detailed project organization**
+- **[project/PROJECT_ORGANIZATION.md](project/PROJECT_ORGANIZATION.md)** - ⭐ **Detailed project organization**
   - Architecture overview
   - File dependencies
   - Deployment scenarios
   - Maintenance guide
 
 ### For Developers
-- **[CONTRIBUTING.md](CONTRIBUTING.md)** - How to contribute
+- **[development/CONTRIBUTING.md](development/CONTRIBUTING.md)** - How to contribute
   - Code style guidelines
   - Development setup
   - Pull request process
   - Testing requirements
 
-- **[API_DOCUMENTATION.md](API_DOCUMENTATION.md)** - Complete API reference
+- **[development/API_DOCUMENTATION.md](development/API_DOCUMENTATION.md)** - Complete API reference
   - All 14 endpoints documented
   - Request/response examples
   - Error codes
   - Authentication
 
 ### For Operators
-- **[DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)** - Production deployment
+- **[deployment/DEPLOYMENT_GUIDE.md](deployment/DEPLOYMENT_GUIDE.md)** - Production deployment
   - Server requirements
   - Environment setup
   - Security considerations
   - Scaling guidelines
 
-- **[DEPLOYMENT_INSTRUCTIONS.md](DEPLOYMENT_INSTRUCTIONS.md)** - ⭐ **Complete deployment steps**
+- **[deployment/DEPLOYMENT_INSTRUCTIONS.md](deployment/DEPLOYMENT_INSTRUCTIONS.md)** - ⭐ **Complete deployment steps**
   - Step-by-step Hugging Face deployment
   - Two deployment methods explained
   - Troubleshooting guide
   - Post-deployment tasks
 
-- **[DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md)** - ⭐ **Pre-deployment verification**
+- **[deployment/DEPLOYMENT_CHECKLIST.md](deployment/DEPLOYMENT_CHECKLIST.md)** - ⭐ **Pre-deployment verification**
   - Complete checklist
   - Required files list
   - Known limitations
   - Success criteria
 
-- **[QUICK_DEPLOY.md](QUICK_DEPLOY.md)** - ⚡ **10-minute quick start**
+- **[deployment/QUICK_DEPLOY.md](deployment/QUICK_DEPLOY.md)** - ⚡ **10-minute quick start**
   - Minimal steps
   - Essential files only
   - Quick commands
   - Common fixes
 
-- **[VERIFICATION_REPORT.md](VERIFICATION_REPORT.md)** - ✅ **Project verification**
+- **[project/VERIFICATION_REPORT.md](project/VERIFICATION_REPORT.md)** - ✅ **Project verification**
   - Complete verification results
   - Code quality metrics
   - Feature validation
   - Deployment readiness
 
-- **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)** - Problem solving
+- **[development/TROUBLESHOOTING.md](development/TROUBLESHOOTING.md)** - Problem solving
   - Common issues
   - Error messages
   - Debugging tips
@@ -97,38 +97,40 @@ Start here if you're setting up the chatbot for the first time:
 ## 🔧 Specialized Guides
 
 ### Language & NLP
-- **[EGYPTIAN_DIALECT_GUIDE.md](EGYPTIAN_DIALECT_GUIDE.md)**
+- **[features/EGYPTIAN_DIALECT_GUIDE.md](features/EGYPTIAN_DIALECT_GUIDE.md)**
   - Egyptian Arabic patterns
   - Dialect-specific features
   - Localization tips
   - Example phrases
 
 ### Integration
-- **[SOCIAL_MEDIA_TESTING.md](SOCIAL_MEDIA_TESTING.md)**
+- **[features/SOCIAL_MEDIA_TESTING.md](features/SOCIAL_MEDIA_TESTING.md)**
   - Facebook Messenger setup
   - Instagram integration
   - WhatsApp Business API
   - Webhook testing
 
-- **[EXTERNAL_API_INTEGRATION.md](EXTERNAL_API_INTEGRATION.md)**
+- **[features/EXTERNAL_API_INTEGRATION.md](features/EXTERNAL_API_INTEGRATION.md)**
   - Third-party API examples
   - E-commerce API integration
   - Data synchronization
 
 ### Platform-Specific
-- **[GRADIO_QUICKSTART.md](GRADIO_QUICKSTART.md)**
+- **[getting-started/GRADIO_QUICKSTART.md](getting-started/GRADIO_QUICKSTART.md)**
   - Web UI interface
   - Gradio configuration
   - Customization options
 
-- **[HUGGINGFACE_DEPLOYMENT.md](HUGGINGFACE_DEPLOYMENT.md)**
+- **[deployment/HUGGINGFACE_DEPLOYMENT.md](deployment/HUGGINGFACE_DEPLOYMENT.md)**
   - Hugging Face Space setup
   - Model deployment
   - Configuration for HF
 
-- **[README_HF.md](README_HF.md)** & **[README_SPACE.md](README_SPACE.md)**
-  - Hugging Face model cards
+- **[resources/README_HF.md](resources/README_HF.md)**
+  - Hugging Face model card
   - Space configuration
+
+---
 
 ---
 
@@ -249,8 +251,8 @@ Start here if you're setting up the chatbot for the first time:
 ## 📈 Project Status
 
 ### Implementation Status
-- **[PROJECT_SUMMARY.md](PROJECT_SUMMARY.md)** - Feature completion
-- **[IMPLEMENTATION_COMPLETE.md](IMPLEMENTATION_COMPLETE.md)** - Implementation notes
+- **[project/PROJECT_SUMMARY.md](project/PROJECT_SUMMARY.md)** - Feature completion
+- **[project/IMPLEMENTATION_COMPLETE.md](project/IMPLEMENTATION_COMPLETE.md)** - Implementation notes
 
 ### Statistics
 - **Python files:** 36 (~5,700 lines of code)
@@ -307,18 +309,18 @@ curl http://localhost:5000/
 ## 🆘 Need Help?
 
 ### By Topic
-- **Setup issues** → [QUICK_START.md](QUICK_START.md), [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
-- **API questions** → [API_DOCUMENTATION.md](API_DOCUMENTATION.md)
-- **Deployment** → [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)
-- **Egyptian dialect** → [EGYPTIAN_DIALECT_GUIDE.md](EGYPTIAN_DIALECT_GUIDE.md)
-- **Social media** → [SOCIAL_MEDIA_TESTING.md](SOCIAL_MEDIA_TESTING.md)
-- **Contributing** → [CONTRIBUTING.md](CONTRIBUTING.md)
-- **File organization** → [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)
+- **Setup issues** → [getting-started/QUICK_START.md](getting-started/QUICK_START.md), [development/TROUBLESHOOTING.md](development/TROUBLESHOOTING.md)
+- **API questions** → [development/API_DOCUMENTATION.md](development/API_DOCUMENTATION.md)
+- **Deployment** → [deployment/DEPLOYMENT_GUIDE.md](deployment/DEPLOYMENT_GUIDE.md)
+- **Egyptian dialect** → [features/EGYPTIAN_DIALECT_GUIDE.md](features/EGYPTIAN_DIALECT_GUIDE.md)
+- **Social media** → [features/SOCIAL_MEDIA_TESTING.md](features/SOCIAL_MEDIA_TESTING.md)
+- **Contributing** → [development/CONTRIBUTING.md](development/CONTRIBUTING.md)
+- **File organization** → [project/PROJECT_STRUCTURE.md](project/PROJECT_STRUCTURE.md)
 
 ### Debug Checklist
 1. ✅ Run `python verify_project.py`
 2. ✅ Check logs in `logs/chatbot.log`
-3. ✅ Review [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
+3. ✅ Review [development/TROUBLESHOOTING.md](development/TROUBLESHOOTING.md)
 4. ✅ Test with `python test_chatbot.py`
 5. ✅ Check `.env` configuration
 6. ✅ Verify `config.py` settings
