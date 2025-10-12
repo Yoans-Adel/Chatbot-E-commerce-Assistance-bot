@@ -1,45 +1,306 @@
 [
   {
-    "product_id": "TS001",
-    "name": "تيشيرت قطن أبيض كلاسيك",
-    "price": 350,
-    "sizes_available": ["M", "L", "XL"],
-    "stock_quantity": {
-      "M": 25,
-      "L": 18,
-      "XL": 0
-    },
-    "image_url": "https://tse2.mm.bing.net/th/id/OIP.ybqLn6VJP3EppD940R3rDAAAAA",
-    "category": "T-shirts",
-    "tags": ["صيفي", "قطن", "أبيض", "كلاسيك"]
+    "product_id": "188",
+    "name": "يونايتد | تيشيرت رجالي بولو منقط – ستايل شبابي مميز",
+    "price": 519.0,
+    "original_price": 519.0,
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock_quantity": 0,
+    "image_url": "https://bww-v1.s3.me-south-1.amazonaws.com/images/products/qR5PknGz1GAnGjqWzFMJrPV25TDDnNypfvobH4Ng.jpg",
+    "category": "أزياء رجالي",
+    "category_en": "Men’s Fashion",
+    "tags": [
+      "يوبر مين",
+      "يوبر مين",
+      "⭐ 5"
+    ],
+    "rating": 5,
+    "sold_count": 0,
+    "is_refundable": true,
+    "has_discount": false,
+    "discount_percentage": 0,
+    "last_updated": "2025-10-12T06:16:05.723877",
+    "api_source": "bww_api",
+    "slug": "united-mens-dotted-polo-t-shirt"
   },
   {
-    "product_id": "JN002",
-    "name": "بنطلون جينز أزرق",
-    "price": 600,
-    "sizes_available": ["30", "32", "34", "36"],
-    "stock_quantity": {
-      "30": 15,
-      "32": 20,
-      "34": 10,
-      "36": 5
-    },
-    "image_url": "https://tse4.mm.bing.net/th/id/OIP.5TOGVMuizS7ft31mMl_4VgHaJR",
-    "category": "Jeans",
-    "tags": ["جينز", "عملي", "أزرق"]
+    "product_id": "2352",
+    "name": "طقم بناتي خريفي قطن بلوزة حمراء + ليجن مطبوع",
+    "price": 447.0,
+    "original_price": 559.0,
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock_quantity": 4,
+    "image_url": "https://bww-v1.s3.me-south-1.amazonaws.com/images/products/ctJbAU8S0CWBvMlILhY5dRiBXwPgPqNf0WFHpgfb.jpg",
+    "category": "أزياء أطفال",
+    "category_en": "Kids’ Fashion",
+    "tags": [
+      "تيني تريندز",
+      "تيني تريندز",
+      "20% خصم",
+      "Best Seller",
+      "New Arrival",
+      "⭐ 5"
+    ],
+    "rating": 5,
+    "sold_count": 3,
+    "is_refundable": true,
+    "has_discount": true,
+    "discount_percentage": 20,
+    "last_updated": "2025-10-12T06:16:05.723901",
+    "api_source": "bww_api",
+    "slug": "girls-autumn-cotton-set-red-top-printed-leggings"
   },
   {
-    "product_id": "SH003",
-    "name": "قميص كاروهات",
-    "price": 450,
-    "sizes_available": ["S", "M", "L"],
-    "stock_quantity": {
-      "S": 12,
-      "M": 0,
-      "L": 9
-    },
-    "image_url": "https://tse4.mm.bing.net/th/id/OIP.1ObndX_YjEFPMPsx1LIi3gHaLH",
-    "category": "Shirts",
-    "tags": ["كاروهات", "خريفي", "ألوان"]
+    "product_id": "2351",
+    "name": "بيجامة بناتي خريفي Jerry كارتون قطن – أوف وايت",
+    "price": 349.0,
+    "original_price": 349.0,
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock_quantity": 6,
+    "image_url": "https://bww-v1.s3.me-south-1.amazonaws.com/images/products/2Dlrrya4GXLbUcZE4a653KdjjaWyTgq27CXUCnB2.jpg",
+    "category": "أزياء أطفال",
+    "category_en": "Kids’ Fashion",
+    "tags": [
+      "تيني تريندز",
+      "تيني تريندز",
+      "New Arrival",
+      "⭐ 5"
+    ],
+    "rating": 5,
+    "sold_count": 0,
+    "is_refundable": true,
+    "has_discount": false,
+    "discount_percentage": 0,
+    "last_updated": "2025-10-12T06:16:05.723911",
+    "api_source": "bww_api",
+    "slug": "girls-autumn-cotton-pajama-jerry-cartoon-off-white"
+  },
+  {
+    "product_id": "2346",
+    "name": "بيجامة أولادي خريفي قطن ويني ذا بوه – أزرق فاتح",
+    "price": 349.0,
+    "original_price": 349.0,
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock_quantity": 4,
+    "image_url": "https://bww-v1.s3.me-south-1.amazonaws.com/images/products/22XNLDgxAF3xxkMFaQQtb9Ywl5b63fD5xjeSL1Ly.jpg",
+    "category": "أزياء أطفال",
+    "category_en": "Kids’ Fashion",
+    "tags": [
+      "تيني تريندز",
+      "تيني تريندز",
+      "New Arrival",
+      "⭐ 4.6"
+    ],
+    "rating": 4.6,
+    "sold_count": 2,
+    "is_refundable": true,
+    "has_discount": false,
+    "discount_percentage": 0,
+    "last_updated": "2025-10-12T06:16:05.724086",
+    "api_source": "bww_api",
+    "slug": "boys-autumn-cotton-pajama-winnie-the-pooh-light-blue"
+  },
+  {
+    "product_id": "2479",
+    "name": "LC Waikiki – طقم أطفال خريفي",
+    "price": 199.0,
+    "original_price": 250.0,
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock_quantity": 4,
+    "image_url": "https://bww-v1.s3.me-south-1.amazonaws.com/images/products/NdOlpny8JBtpwnX9msxtdrV6ChqYxvR7y2SCjI3o.jpg",
+    "category": "أزياء أطفال",
+    "category_en": "Kids’ Fashion",
+    "tags": [
+      "تيني تريندز",
+      "تيني تريندز",
+      "20% خصم",
+      "Best Seller",
+      "New Arrival",
+      "⭐ 5"
+    ],
+    "rating": 5,
+    "sold_count": 9,
+    "is_refundable": true,
+    "has_discount": true,
+    "discount_percentage": 20,
+    "last_updated": "2025-10-12T06:16:05.724107",
+    "api_source": "bww_api",
+    "slug": "lc-waikiki-kids-fall-outfit-3"
+  },
+  {
+    "product_id": "2630",
+    "name": "تيشيرت بناتي شتوي وردي بتصميم Nice Garden",
+    "price": 419.0,
+    "original_price": 419.0,
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock_quantity": 4,
+    "image_url": "https://bww-v1.s3.me-south-1.amazonaws.com/images/products/ohDv3xY7jn9twtyfYxRBczaHQa8eBgTcLB9T9hiC.webp",
+    "category": "أزياء أطفال",
+    "category_en": "Kids’ Fashion",
+    "tags": [
+      "تيني تريندز",
+      "تيني تريندز",
+      "New Arrival",
+      "⭐ 5"
+    ],
+    "rating": 5,
+    "sold_count": 1,
+    "is_refundable": true,
+    "has_discount": false,
+    "discount_percentage": 0,
+    "last_updated": "2025-10-12T06:16:05.724113",
+    "api_source": "bww_api",
+    "slug": "girls-winter-sweatshirt-nice-garden-in-soft-pink"
+  },
+  {
+    "product_id": "523",
+    "name": "طقم صيفي من ستار فاشن – تيشرت قطن ليكرا وبنطلون جبردين – كود 5465",
+    "price": 879.0,
+    "original_price": 879.0,
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock_quantity": 8,
+    "image_url": "https://bww-v1.s3.me-south-1.amazonaws.com/images/products/wMslPbpSYRnGGgs2fdD9280vbumARMsnQz4NkdQP.jpg",
+    "category": "أزياء رجالي",
+    "category_en": "Men’s Fashion",
+    "tags": [
+      "زارو",
+      "زارو",
+      "⭐ 5"
+    ],
+    "rating": 5,
+    "sold_count": 2,
+    "is_refundable": true,
+    "has_discount": false,
+    "discount_percentage": 0,
+    "last_updated": "2025-10-12T06:16:05.724118",
+    "api_source": "bww_api",
+    "slug": "star-fashion-summer-set-cotton-lycra-t-shirt"
+  },
+  {
+    "product_id": "2347",
+    "name": "بيجامة أولادي خريفي ديناصور قطن – أخضر",
+    "price": 349.0,
+    "original_price": 349.0,
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock_quantity": 3,
+    "image_url": "https://bww-v1.s3.me-south-1.amazonaws.com/images/products/WcBi9wwpkYgvLrqu1I4utXxd4raQo60FBralhZuh.jpg",
+    "category": "أزياء أطفال",
+    "category_en": "Kids’ Fashion",
+    "tags": [
+      "تيني تريندز",
+      "تيني تريندز",
+      "New Arrival",
+      "⭐ 4.6"
+    ],
+    "rating": 4.6,
+    "sold_count": 3,
+    "is_refundable": true,
+    "has_discount": false,
+    "discount_percentage": 0,
+    "last_updated": "2025-10-12T06:16:05.724124",
+    "api_source": "bww_api",
+    "slug": "boys-autumn-cotton-pajama-dinosaur-green"
+  },
+  {
+    "product_id": "2502",
+    "name": "ديزني – طقم أولادي Spider خريفي",
+    "price": 199.0,
+    "original_price": 250.0,
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock_quantity": 0,
+    "image_url": "https://bww-v1.s3.me-south-1.amazonaws.com/images/products/bmFX7i6MteTEx3lyPxeNkLOmrtn7r8QiNXpIXPNO.jpg",
+    "category": "أزياء أطفال",
+    "category_en": "Kids’ Fashion",
+    "tags": [
+      "بيني آند بِير",
+      "بيني آند بِير",
+      "20% خصم",
+      "Best Seller",
+      "New Arrival",
+      "⭐ 5"
+    ],
+    "rating": 5,
+    "sold_count": 6,
+    "is_refundable": true,
+    "has_discount": true,
+    "discount_percentage": 20,
+    "last_updated": "2025-10-12T06:16:05.724130",
+    "api_source": "bww_api",
+    "slug": "disney-boys-spider-autumn-outfit"
+  },
+  {
+    "product_id": "2471",
+    "name": "RAIA بيج سايز صيفي شيك",
+    "price": 430.0,
+    "original_price": 430.0,
+    "sizes_available": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock_quantity": 17,
+    "image_url": "https://bww-v1.s3.me-south-1.amazonaws.com/images/products/2EMwPhqDXHzDZFjNqA6Tyoew6TyG8RZyBeSyDzou.jpg",
+    "category": "أزياء رجالي",
+    "category_en": "Men’s Fashion",
+    "tags": [
+      "زارو",
+      "زارو",
+      "New Arrival",
+      "⭐ 5"
+    ],
+    "rating": 5,
+    "sold_count": 0,
+    "is_refundable": true,
+    "has_discount": false,
+    "discount_percentage": 0,
+    "last_updated": "2025-10-12T06:16:05.724135",
+    "api_source": "bww_api",
+    "slug": "raia-mens-summer-big-size"
   }
 ]

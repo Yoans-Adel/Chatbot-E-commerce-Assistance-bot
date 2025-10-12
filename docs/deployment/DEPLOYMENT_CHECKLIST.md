@@ -3,6 +3,7 @@
 ## ✅ Pre-Deployment Verification
 
 ### 1. Code Quality Checks
+
 - [x] All Python files have valid syntax
 - [x] All JSON files are properly formatted
 - [x] All required files are present
@@ -11,6 +12,7 @@
 - [x] .gitignore properly configured
 
 ### 2. Core Functionality Tests
+
 - [x] Chatbot engine processes messages correctly
 - [x] Egyptian NLP processor analyzes dialect properly
 - [x] Database handler manages products data
@@ -20,6 +22,7 @@
 - [x] Order tracker monitors order status
 
 ### 3. Integration Tests
+
 - [x] Gradio interface loads successfully
 - [x] Speech-to-text module configured (optional for HF)
 - [x] Social media integration modules available
@@ -28,6 +31,7 @@
 ## 📦 Hugging Face Deployment Preparation
 
 ### 1. Required Files for Hugging Face Spaces
+
 - [x] `gradio_app.py` - Main application file
 - [x] `requirements.txt` - Python dependencies
 - [x] `README.md` - Project documentation
@@ -45,12 +49,14 @@
   - [x] `*.json.template` files
 
 ### 2. Create Hugging Face Space Specific Files
+
 - [ ] Create `README_HF.md` with Space configuration
 - [ ] Create `.gitattributes` for LFS if needed
 - [ ] Update `requirements.txt` for HF environment
 - [ ] Test Gradio app locally before deployment
 
 ### 3. Environment Configuration
+
 - [ ] Remove/comment out features requiring local resources:
   - [ ] PyAudio (microphone access)
   - [ ] Local file system dependencies
@@ -62,6 +68,7 @@
 ## 🎯 Deployment Steps for Hugging Face
 
 ### Step 1: Create Hugging Face Space
+
 1. Go to https://huggingface.co/spaces
 2. Click "Create new Space"
 3. Choose Space name: `ecommerce-chatbot-egypt`
@@ -70,6 +77,7 @@
 6. Click "Create Space"
 
 ### Step 2: Configure Space
+
 1. Add README header with metadata:
 ```yaml
 ---

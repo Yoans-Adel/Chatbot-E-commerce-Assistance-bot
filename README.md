@@ -1,9 +1,9 @@
 # E-commerce Chatbot Assistance Bot 🤖🛍️
 
-[![Deployment Ready](https://img.shields.io/badge/Deployment-Ready-brightgreen)](DEPLOYMENT_INSTRUCTIONS.md)
-[![Documentation](https://img.shields.io/badge/Docs-Complete-blue)](INDEX.md)
-[![Hugging Face](https://img.shields.io/badge/🤗-Hugging%20Face-yellow)](HUGGINGFACE_DEPLOYMENT.md)
-[![Status](https://img.shields.io/badge/Status-Production%20Ready-success)](IMPLEMENTATION_COMPLETE.md)
+[![Deployment Ready](https://img.shields.io/badge/Deployment-Ready-brightgreen)](docs/DEPLOYMENT.md)
+[![Documentation](https://img.shields.io/badge/Docs-Complete-blue)](docs/INDEX.md)
+[![Hugging Face](https://img.shields.io/badge/🤗-Hugging%20Face-yellow)](docs/DEPLOYMENT.md)
+[![Status](https://img.shields.io/badge/Status-Production%20Ready-success)](docs/ARCHITECTURE.md)
 
 نظام ذكي لمساعدة العملاء في متجر الملابس الإلكتروني، يدعم اللهجة المصرية ومتكامل مع منصات التواصل الاجتماعي.
 
@@ -14,42 +14,39 @@
 **✅ Project Status:** VERIFIED & READY FOR DEPLOYMENT
 
 ### For New Users - Start Here:
-1. **📖 Read:** [WHAT_IS_NEEDED.md](WHAT_IS_NEEDED.md) - Quick overview of what to do
-2. **⚡ Deploy:** [QUICK_DEPLOY.md](QUICK_DEPLOY.md) - 10-minute deployment guide
-3. **✅ Verify:** [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md) - Check everything works
+
+1. **📖 Read:** [docs/RESOURCES.md](docs/RESOURCES.md) - Live demo and quick overview
+2. **⚡ Deploy:** [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#quick-deployment-10-minutes) - 10-minute deployment guide
+3. **✅ Verify:** [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#pre-deployment-checklist) - Check everything works
 
 ### For Detailed Understanding:
-1. **📘 Read:** [COMPLETE_EXPLANATION.md](COMPLETE_EXPLANATION.md) - Comprehensive project guide
-2. **🚀 Deploy:** [DEPLOYMENT_INSTRUCTIONS.md](DEPLOYMENT_INSTRUCTIONS.md) - Step-by-step deployment
-3. **📊 Review:** [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md) - Complete verification results
+
+1. **📘 Read:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) - Comprehensive project guide
+2. **🚀 Deploy:** [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#detailed-deployment-instructions) - Step-by-step deployment
+3. **📊 Review:** [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#pre-deployment-checklist) - Complete verification results
 
 ---
 
 > **📋 [Documentation Index](INDEX.md)** - Complete navigation guide to all project files
 >> 
-> **🚀 [READY TO DEPLOY](WHAT_IS_NEEDED.md)** - Everything you need to know to deploy now!
+> **🚀 [READY TO DEPLOY](docs/deployment/QUICK_DEPLOY.md)** - Everything you need to know to deploy now!
 > 
-> **📘 [Complete Explanation](COMPLETE_EXPLANATION.md)** - Comprehensive guide to everything
+> **📘 [Complete Explanation](docs/project/PROJECT_SUMMARY.md)** - Comprehensive guide to everything
 
 ## 📚 Documentation Quick Links
 
-### 🚀 **NEW: Deployment Guides**
-- **[🎯 What's Needed](WHAT_IS_NEEDED.md)** - Quick overview for deploying now
-- **[⚡ Quick Deploy](QUICK_DEPLOY.md)** - 10-minute deployment guide
-- **[📘 Complete Explanation](COMPLETE_EXPLANATION.md)** - Everything explained in detail
-- **[🚀 Deployment Instructions](DEPLOYMENT_INSTRUCTIONS.md)** - Step-by-step Hugging Face deployment
-- **[✅ Deployment Checklist](DEPLOYMENT_CHECKLIST.md)** - Pre-deployment verification
-- **[📊 Verification Report](VERIFICATION_REPORT.md)** - Complete verification results
-- **[📋 Deployment Summary](DEPLOYMENT_SUMMARY.md)** - What was done and status
-- **[📁 Project Organization](PROJECT_ORGANIZATION.md)** - Detailed file structure
+### 🚀 **NEW: Consolidated Guides**
+- **[⚡ Deployment Guide](docs/DEPLOYMENT.md)** - Complete deployment instructions
+- **[📘 Architecture Guide](docs/ARCHITECTURE.md)** - System architecture and organization
+- **[🌟 Features Guide](docs/FEATURES.md)** - All features and capabilities
+- **[📚 Resources Guide](docs/RESOURCES.md)** - API docs, testing, and assets
 
 ### 📖 Essential Documentation
-- **📁 [Project Structure](PROJECT_STRUCTURE.md)** - Complete file organization guide
-- **🤝 [Contributing Guide](CONTRIBUTING.md)** - How to contribute to the project
-- **🔧 [Troubleshooting](TROUBLESHOOTING.md)** - Common issues and solutions
-- **🚀 [Quick Start](QUICK_START.md)** - Get started in 5 minutes
-- **📖 [API Documentation](API_DOCUMENTATION.md)** - Complete API reference
-- **🌍 [Deployment Guide](DEPLOYMENT_GUIDE.md)** - Production deployment
+- **📁 [Project Structure](docs/project/PROJECT_STRUCTURE.md)** - Complete file organization guide
+- **🤝 [Contributing Guide](docs/development/CONTRIBUTING.md)** - How to contribute to the project
+- **🔧 [Troubleshooting](docs/development/TROUBLESHOOTING.md)** - Common issues and solutions
+- **🚀 [Quick Start](docs/getting-started/QUICK_START.md)** - Get started in 5 minutes
+- **📖 [API Documentation](docs/development/API_DOCUMENTATION.md)** - Complete API reference
 
 ## المميزات الرئيسية ✨
 
@@ -342,8 +339,8 @@ if result['success']:
 ```
 
 ### 📚 أدلة شاملة
-- **HUGGINGFACE_DEPLOYMENT.md** - دليل النشر على Hugging Face
-- **SOCIAL_MEDIA_TESTING.md** - دليل اختبار المنصات الاجتماعية
+- **docs/deployment/DEPLOYMENT_INSTRUCTIONS.md** - دليل النشر على Hugging Face
+- **docs/features/SOCIAL_MEDIA_TESTING.md** - دليل اختبار المنصات الاجتماعية
 
 ## المساهمة 🤝
 

@@ -166,10 +166,11 @@ def check_required_files():
         
         # Documentation
         ('README.md', 'Main documentation'),
-    ('docs/PROJECT_STRUCTURE.md', 'Project structure guide'),
-    ('docs/API_DOCUMENTATION.md', 'API documentation'),
-        ('CONTRIBUTING.md', 'Contributing guide'),
-    ('docs/TROUBLESHOOTING.md', 'Troubleshooting guide'),
+        ('docs/ARCHITECTURE.md', 'System architecture guide'),
+        ('docs/DEPLOYMENT.md', 'Deployment instructions'),
+        ('docs/FEATURES.md', 'Features and capabilities'),
+        ('docs/RESOURCES.md', 'API docs and resources'),
+        ('docs/INDEX.md', 'Documentation index'),
     ]
     
     missing = []
