@@ -12,12 +12,19 @@ from social_media_integration import (
     WhatsAppIntegration, MediaHandler
 )
 from database_handler import ProductDatabase
+from dashboard import admin_bp
 import os
 from dotenv import load_dotenv
 
 load_dotenv()
 
 app = Flask(__name__)
+app.secret_key = os.getenv('SECRET_KEY', 'default-secret-key')  # Add secret key for sessions
+
+# Register the admin blueprint
+app.register_blueprint(admin_bp)
+
+# Initialize components
 
 # Initialize components
 db = ProductDatabase()

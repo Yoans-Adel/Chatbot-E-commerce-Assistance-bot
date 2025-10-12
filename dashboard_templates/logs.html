@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السجلات - Logs</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <h2>لوحة تحكم الشركة</h2>
+        <ul>
+            <li><a href="/admin/">الرئيسية</a></li>
+            <li><a href="/admin/logs">السجلات</a></li>
+            <li><a href="/admin/config">الإعدادات</a></li>
+            <li><a href="/admin/products">المنتجات</a></li>
+            <li><a href="/admin/offers">العروض</a></li>
+            <li><a href="/admin/analytics">تحليلات</a></li>
+            <li><a href="/admin/users">المستخدمون</a></li>
+            <li><a href="/admin/notifications">الإشعارات</a></li>
+            <li><a href="/admin/leads">العملاء المحتملون</a></li>
+            <li><a href="/admin/orders">الطلبات</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h3>سجلات النظام</h3>
+        <div class="card">
+            <pre>{{ logs }}</pre>
+        </div>
+    </main>
+</body>
+</html>

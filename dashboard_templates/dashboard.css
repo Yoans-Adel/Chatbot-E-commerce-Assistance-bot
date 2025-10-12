@@ -1,9 +1,73 @@
-body { font-family: 'Cairo', Arial, sans-serif; background: #f7f7f7; margin: 0; }
-nav { background: #222; color: #fff; padding: 1em; }
-nav h2 { margin: 0 0 0.5em 0; }
-nav ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 1em; }
-nav ul li { display: inline; }
-nav ul li a { color: #fff; text-decoration: none; padding: 0.5em 1em; border-radius: 4px; }
-nav ul li a:hover { background: #444; }
-main { padding: 2em; }
-#dashboard-content { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #ccc; padding: 2em; margin-top: 1em; }
+body { 
+    font-family: 'Cairo', Arial, sans-serif; 
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); 
+    margin: 0; 
+    padding: 0;
+    direction: rtl;
+}
+nav { 
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+    color: #fff; 
+    padding: 1em; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+nav h2 { 
+    margin: 0 0 0.5em 0; 
+    font-weight: 700;
+}
+nav ul { 
+    list-style: none; 
+    padding: 0; 
+    margin: 0; 
+    display: flex; 
+    gap: 1em; 
+    flex-wrap: wrap;
+}
+nav ul li { 
+    display: inline; 
+}
+nav ul li a { 
+    color: #fff; 
+    text-decoration: none; 
+    padding: 0.5em 1em; 
+    border-radius: 20px; 
+    transition: background 0.3s ease;
+}
+nav ul li a:hover { 
+    background: rgba(255,255,255,0.2); 
+}
+main { 
+    padding: 2em; 
+    max-width: 1200px; 
+    margin: 0 auto;
+}
+h3 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 2em;
+}
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5em;
+}
+.card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    padding: 1.5em;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+.card h4 {
+    margin-top: 0;
+    color: #667eea;
+    font-weight: 600;
+}
+.card p, .card div {
+    color: #666;
+    line-height: 1.6;
+}

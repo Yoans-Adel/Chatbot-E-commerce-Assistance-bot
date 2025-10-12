@@ -69,7 +69,7 @@ DASHBOARD_CONFIG = {
 # NLP ENGINE SELECTION
 # ============================================================================
 # Choose which NLP engine to use for processing Arabic text
-NLP_ENGINE = "egyptian"  # Options: "egyptian" (optimized), "arabic_llm" (advanced)
+NLP_ENGINE = "arabic_llm"  # Options: "egyptian" (optimized), "arabic_llm" (advanced)
 
 # =========================================================================
 # STORE INFORMATION
@@ -116,7 +116,7 @@ PAYMENT_METHODS = {
         'enabled': True,
         'name_ar': 'فودافون كاش',
         'name_en': 'Vodafone Cash',
-        'number': '01234567890'
+        'number': '01029852985'
     },
     'bank_transfer': {
         'enabled': False,
@@ -175,7 +175,7 @@ RECOMMENDATION_CONFIG = {
 SOCIAL_MEDIA = {
     'facebook_page': 'https://facebook.com/yourstore',
     'instagram': '@yourstore',
-    'whatsapp': '01234567890',
+    'whatsapp': '01029852985',
     'tiktok': '@yourstore'
 }
 

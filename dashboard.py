@@ -6,7 +6,7 @@ from config import DASHBOARD_CONFIG, LOGGING_CONFIG, SECURITY_CONFIG
 import logging
 import os
 
-admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
+admin_bp = Blueprint('admin', __name__, url_prefix='/admin', template_folder='dashboard_templates')
 
 # Simple login
 @admin_bp.route('/login', methods=['GET', 'POST'])
@@ -54,7 +54,84 @@ def edit_config():
         'logging': LOGGING_CONFIG
     })
 
-# Add more endpoints for product/offer management as needed
+@admin_bp.route('/analytics')
+def analytics():
+    if not session.get('admin'):
+        return redirect(url_for('admin.login'))
+    from analytics import Analytics
+    analytics_obj = Analytics()
+    user_stats = analytics_obj.get_user_query_stats()
+    sales_stats = analytics_obj.get_sales_stats()
+    data = {
+        'total_interactions': user_stats.get('total_queries', 0),
+        'average_satisfaction': 85,  # Placeholder
+        'top_product': sales_stats.get('top_product', 'غير محدد')
+    }
+    return jsonify(data)
 
-# To use: register admin_bp in your Flask app
-# app.register_blueprint(admin_bp)
+@admin_bp.route('/users/count')
+def users_count():
+    if not session.get('admin'):
+        return redirect(url_for('admin.login'))
+    # Placeholder: count users from data/users.json or something
+    import os
+    if os.path.exists('data/users.json'):
+        import json
+        with open('data/users.json', 'r', encoding='utf-8') as f:
+            users = json.load(f)
+        count = len(users)
+    else:
+        count = 0
+    return jsonify({'count': count})
+
+@admin_bp.route('/leads/count')
+def leads_count():
+    if not session.get('admin'):
+        return redirect(url_for('admin.login'))
+    import os
+    if os.path.exists('data/leads.json'):
+        import json
+        with open('data/leads.json', 'r', encoding='utf-8') as f:
+            leads = json.load(f)
+        count = len(leads)
+    else:
+        count = 0
+    return jsonify({'count': count})
+
+@admin_bp.route('/orders/count')
+def orders_count():
+    if not session.get('admin'):
+        return redirect(url_for('admin.login'))
+    import os
+    if os.path.exists('data/orders.json'):
+        import json
+        with open('data/orders.json', 'r', encoding='utf-8') as f:
+            orders = json.load(f)
+        count = len(orders)
+    else:
+        count = 0
+    return jsonify({'count': count})
+
+@admin_bp.route('/products/count')
+def products_count():
+    if not session.get('admin'):
+        return redirect(url_for('admin.login'))
+    import os
+    if os.path.exists('data/products.json'):
+        import json
+        with open('data/products.json', 'r', encoding='utf-8') as f:
+            products = json.load(f)
+        count = len(products)
+    else:
+        count = 0
+    return jsonify({'count': count})
+
+@admin_bp.route('/notifications/count')
+def notifications_count():
+    if not session.get('admin'):
+        return redirect(url_for('admin.login'))
+    # Placeholder
+    count = 5  # Assume some notifications
+    return jsonify({'count': count})
+
+# Add more endpoints for product/offer management as needed
