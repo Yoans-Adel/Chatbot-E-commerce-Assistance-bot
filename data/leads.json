@@ -349,5 +349,18 @@
     "interaction_count": 1,
     "last_message": "بكم \n\n📷 تم استلام الصورة. البوت يمكنه مساعدتك - من فضلك اكتب اسم المنتج اللي في الصورة أو وصفه",
     "notes": []
+  },
+  "gradio_user_20251012102825": {
+    "user_id": "gradio_user_20251012102825",
+    "name": null,
+    "platform": "gradio",
+    "source": "web_interface",
+    "stage": "New",
+    "labels": [],
+    "created_at": "2025-10-12T10:28:25.441399",
+    "updated_at": "2025-10-12T10:28:25.463356",
+    "interaction_count": 1,
+    "last_message": "hi",
+    "notes": []
   }
 }

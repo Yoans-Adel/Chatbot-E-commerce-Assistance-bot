@@ -16,6 +16,7 @@ This comprehensive guide explains the complete architecture, file organization, 
 **Data Files:** 5  
 
 **Code Metrics:**
+
 - **Lines of Code**: ~6,000
 - **Python Modules**: 37
 - **API Endpoints**: 14
@@ -35,17 +36,17 @@ This comprehensive guide explains the complete architecture, file organization, 
 ┌─────────────────────────────────────────────────────────┐
 │                    User Interface Layer                 │
 │              (gradio_app.py / app.py)                   │
-└────────────────────┬────────────────────────────────────┘
-                     │
-┌────────────────────┴────────────────────────────────────┐
+└───────────────────────────┬─────────────────────────────┘
+                            │
+┌───────────────────────────┴─────────────────────────────┐
 │              Chatbot Engine Layer                       │
 │         (chatbot_engine.py + egyptian_nlp.py)           │
-└────┬────────┬────────┬────────┬────────┬───────────────┘
-     │        │        │        │        │
-┌────┴───┐ ┌─┴────┐ ┌─┴─────┐ ┌┴──────┐ ┌┴──────────┐
-│Database│ │ FAQ  │ │ Lead  │ │Orders │ │Recommend  │
-│Handler │ │System│ │Manager│ │Tracker│ │Engine     │
-└────────┘ └──────┘ └───────┘ └───────┘ └───────────┘
+└────┬─────────┬─────────┬─────────┬───────────┬──────────┘
+     │         │         │         │           │
+┌────┴───┐  ┌──┴───┐ ┌───┴───┐ ┌───┴───┐ ┌─────┴─────┐
+│Database│  │ FAQ  │ │ Lead  │ │Orders │ │Recommend  │
+│Handler │  │System│ │Manager│ │Tracker│ │Engine     │
+└────────┘  └──────┘ └───────┘ └───────┘ └───────────┘
 ```
 
 ### Data Flow Architecture
