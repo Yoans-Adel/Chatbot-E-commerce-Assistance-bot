@@ -6,6 +6,8 @@ import requests
 from typing import Dict, List, Optional, Any
 import logging
 from pathlib import Path
+import hashlib
+from datetime import datetime
 
 # Setup logging
 logger = logging.getLogger(__name__)
@@ -14,7 +16,23 @@ class BWWAPIClient:
     """Client for BWW Store API integration"""
     
     BASE_URL = "https://api-v1.bww-store.com/api/v1"
-    API_PASSWORD = "4192b54d63a435f915f4ff315adf78aad1f65f93b4bd4a30e4b1bf6bbabdfc5c"
+    SECRET_KEY = "BwwSecretKey2025"
+    
+    @staticmethod
+    def generate_api_password() -> str:
+        """
+        Generate dynamic API password using SHA256 hash
+        Formula: hash('sha256', 'BwwSecretKey2025', current_UTC_date_hour)
+        Example: 2025-10-12 14 UTC -> hash('sha256', 'BwwSecretKey20252025-10-12 14')
+        
+        IMPORTANT: Uses UTC time, not local time!
+        """
+        current_time = datetime.utcnow()  # USE UTC TIME!
+        date_hour = current_time.strftime('%Y-%m-%d %H')
+        combined = f"{BWWAPIClient.SECRET_KEY}{date_hour}"
+        api_password = hashlib.sha256(combined.encode()).hexdigest()
+        logger.info(f"🔑 Generated API password for UTC time: {date_hour}")
+        return api_password
     
     def __init__(self, language: str = "ar"):
         """
@@ -28,11 +46,11 @@ class BWWAPIClient:
         self.session.headers.update(self._get_headers())
     
     def _get_headers(self) -> Dict[str, str]:
-        """Get request headers"""
+        """Get request headers with dynamically generated API password"""
         return {
             "Accept": "application/json",
             "Content-Type": "application/json",
-            "X-API-PASSWORD": self.API_PASSWORD,
+            "X-API-PASSWORD": self.generate_api_password(),
             "Accept-Language": self.language
         }
     
